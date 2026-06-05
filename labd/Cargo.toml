@@ -1,0 +1,18 @@
+[package]
+name = "labd"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+constitutional-runtime = { path = "../constitutional-runtime", features = ["supabase-evidence"] }
+logline-status = { path = "../engine/crates/status" }
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+time.workspace = true
+
+[dev-dependencies]
+tempfile = "3"

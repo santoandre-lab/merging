@@ -1,0 +1,27 @@
+{
+  "passports": [
+    {
+      "passport_id": "passport.dan.closed.v1",
+      "subject": "dan",
+      "subject_type": "human",
+      "status": "closed"
+    }
+  ],
+  "visas": [
+    {
+      "visa_id": "visa.dan.lab.v1",
+      "holder": "dan",
+      "allowed_dids": ["register", "register.passport", "register.visa", "register.gate", "probe.health", "repair.verify"],
+      "forbidden_dids": [],
+      "status": "closed"
+    }
+  ],
+  "gates": [
+    {
+      "gate_id": "gate.lab.runtime.v1",
+      "applies_to_dids": null,
+      "fail_closed": true,
+      "status": "closed"
+    }
+  ]
+}
