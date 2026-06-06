@@ -1,0 +1,32 @@
+[workspace]
+resolver = "2"
+members = [
+  "engine/crates/who",
+  "engine/crates/did",
+  "engine/crates/this",
+  "engine/crates/when",
+  "engine/crates/confirmed_by",
+  "engine/crates/if_ok",
+  "engine/crates/if_doubt",
+  "engine/crates/if_not",
+  "engine/crates/status",
+  "engine/crates/logline-cli",
+  "constitutional-runtime",
+  "labd",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+thiserror = "1"
+time = { version = "0.3", features = ["formatting", "parsing", "serde", "macros"] }
+url = { version = "2", features = ["serde"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"

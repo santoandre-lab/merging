@@ -1,0 +1,20 @@
+{
+  "who": "dan",
+  "did": "register",
+  "this": {
+    "execute": {
+      "action": "registry.record",
+      "params": {
+        "subject": "lab-512",
+        "kind": "lab",
+        "endpoint": "10.88.0.10:1234"
+      }
+    }
+  },
+  "when": "2026-06-05T00:00:00Z",
+  "confirmed_by": {"witness": "reference-pack"},
+  "if_ok": "close",
+  "if_doubt": "ask_for_evidence",
+  "if_not": "reject",
+  "status": "pending"
+}

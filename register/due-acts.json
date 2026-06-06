@@ -1,0 +1,18 @@
+[
+  {
+    "who": "dan",
+    "did": "probe.health",
+    "this": {
+      "execute": {
+        "action": "probe.health",
+        "params": {"contract": "L-06", "target": "lab-512"}
+      }
+    },
+    "when": "2026-06-05T00:00:00Z",
+    "confirmed_by": {"witness": "manhattan-l06-proof"},
+    "if_ok": "close",
+    "if_doubt": "ask_for_evidence",
+    "if_not": "reject",
+    "status": "pending"
+  }
+]
