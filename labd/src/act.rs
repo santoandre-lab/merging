@@ -1,6 +1,6 @@
 use anyhow::{anyhow, Context, Result};
 use constitutional_runtime::ProposedLogLineAct;
-use logline_status::LogLine;
+use logline_status::{canonical_json, LogLine};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 
@@ -43,6 +43,13 @@ impl Act {
         }
     }
 
+    /// Converts the structured 9-slot Act into the engine LogLine tuple.
+    ///
+    /// The `this` and `confirmed_by` slots stay structured in stored Acts, but the
+    /// status engine accepts slot strings. Non-string slot values are flattened
+    /// with the engine canonical JSON encoder (JCS-style sorted keys, compact
+    /// arrays/objects) so LAB-ID/content-hash computation is reproducible across
+    /// Register projection and runtime certification.
     pub fn to_engine_logline(&self) -> LogLine {
         LogLine::new(
             self.who.clone(),
@@ -90,6 +97,6 @@ impl Act {
 fn stable_slot_string(value: &Value) -> String {
     match value {
         Value::String(s) => s.clone(),
-        other => serde_json::to_string(other).expect("JSON value is serializable"),
+        other => canonical_json(other).expect("JSON value is canonically serializable"),
     }
 }
