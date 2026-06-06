@@ -24,7 +24,7 @@ pub fn admit_route_lower(act: &Act, admission_ctx: &AdmissionContext) -> Result<
     let plan = plan_ir_graph(
         graph.clone(),
         OperationalProgram::default(),
-        &[local_lab_manifest()],
+        &capability_manifests(admission_ctx),
         &AdmissibilityContext::default(),
         &StandardRuntimeLowerer,
     )
@@ -37,9 +37,22 @@ pub fn admit_route_lower(act: &Act, admission_ctx: &AdmissionContext) -> Result<
     })
 }
 
-pub fn local_lab_manifest() -> CapabilityManifest {
+pub fn capability_manifests(admission_ctx: &AdmissionContext) -> Vec<CapabilityManifest> {
+    let manifests: Vec<CapabilityManifest> = admission_ctx
+        .gates
+        .iter()
+        .map(|gate| manifest_for_substrate(&gate.gate_id))
+        .collect();
+    if manifests.is_empty() {
+        vec![manifest_for_substrate("unregistered.substrate")]
+    } else {
+        manifests
+    }
+}
+
+fn manifest_for_substrate(substrate_id: &str) -> CapabilityManifest {
     CapabilityManifest {
-        substrate_id: "labd.local".into(),
+        substrate_id: substrate_id.into(),
         substrate_version: env!("CARGO_PKG_VERSION").into(),
         supported_primitives: BTreeSet::from_iter([
             PrimitiveName::Observe,
